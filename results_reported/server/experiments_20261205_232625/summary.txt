@@ -1,0 +1,55 @@
+
+Times are medians over the repeats, in seconds. 'compute' is the render loop (serial: includes
+writing the image, as the original code does) or the kernel alone (CUDA). 'total' adds the
+copies to and from the GPU. GFLOP/s = modelled operation count / compute time, in the
+precision of that row. 'serial' and 'openmp' are the original programs (double). 'core_cpu' is
+the kernel's own source run on CPU threads. 'vs CPU same' divides the all-thread core_cpu time
+of the same precision by this row: the like-for-like GPU-against-CPU figure.
+
+version  real    scene       block   compute     total  vs serial  vs OpenMP  vs CPU same   GFLOP/s
+---------------------------------------------------------------------------------------------------
+openmp   double  -               -    6.3299    6.3299          -      1.00x        0.61x     38.30
+core_cpu double  1 thread        -   29.8773   29.8773          -      0.21x        0.13x      8.11
+core_cpu double  16 threads      -    3.8743    3.8743          -      1.63x        1.00x     62.58
+core_cpu float   1 thread        -   27.7237   27.7237          -      0.23x        0.12x      9.03
+core_cpu float   16 threads      -    3.4581    3.4581          -      1.83x        1.00x     72.35
+cuda     double  global         32    1.4471    1.4610          -      4.37x        2.68x    167.53
+cuda     double  global         64    1.5586    1.5726          -      4.06x        2.49x    155.55
+cuda     double  global        128    1.4835    1.4974          -      4.27x        2.61x    163.42
+cuda     double  global        256    1.4766    1.4905          -      4.29x        2.62x    164.19
+cuda     double  global        512    1.5016    1.5155          -      4.22x        2.58x    161.46
+cuda     double  constant       32    1.5134    1.5270          -      4.18x        2.56x    160.20
+cuda     double  constant       64    1.4825    1.4960          -      4.27x        2.61x    163.53
+cuda     double  constant      128    1.4812    1.4948          -      4.27x        2.62x    163.68
+cuda     double  constant      256    1.5167    1.5304          -      4.17x        2.55x    159.85
+cuda     double  constant      512    1.5667    1.5805          -      4.04x        2.47x    154.75
+cuda     double  shared         32    2.9205    2.9343          -      2.17x        1.33x     83.01
+cuda     double  shared         64    1.8670    1.8803          -      3.39x        2.08x    129.86
+cuda     double  shared        128    1.5673    1.5807          -      4.04x        2.47x    154.69
+cuda     double  shared        256    1.5991    1.6125          -      3.96x        2.42x    151.61
+cuda     double  shared        512    1.5175    1.5308          -      4.17x        2.55x    159.76
+cuda     float   global         32    0.0755    0.0827          -     83.80x       45.78x   3312.59
+cuda     float   global         64    0.0765    0.0836          -     82.75x       45.21x   3270.82
+cuda     float   global        128    0.0749    0.0820          -     84.54x       46.19x   3341.93
+cuda     float   global        256    0.0909    0.0981          -     69.61x       38.03x   2751.63
+cuda     float   global        512    0.0769    0.0841          -     82.27x       44.94x   3251.86
+cuda     float   global       1024    0.0886    0.0958          -     71.43x       39.02x   2823.42
+cuda     float   constant       32    0.0956    0.1030          -     66.18x       36.15x   2615.98
+cuda     float   constant       64    0.1739    0.1814          -     36.40x       19.88x   1438.69
+cuda     float   constant      128    0.1709    0.1782          -     37.05x       20.24x   1464.40
+cuda     float   constant      256    0.1569    0.1641          -     40.35x       22.05x   1595.16
+cuda     float   constant      512    0.1402    0.1476          -     45.14x       24.66x   1784.17
+cuda     float   constant     1024    0.1736    0.1812          -     36.46x       19.92x   1441.03
+cuda     float   shared         32    0.2565    0.2637          -     24.68x       13.48x    975.40
+cuda     float   shared         64    0.1515    0.1585          -     41.79x       22.83x   1651.85
+cuda     float   shared        128    0.0920    0.0991          -     68.82x       37.60x   2720.20
+cuda     float   shared        256    0.0755    0.0826          -     83.85x       45.81x   3314.45
+cuda     float   shared        512    0.0757    0.0827          -     83.67x       45.71x   3307.35
+cuda     float   shared       1024    0.0882    0.0953          -     71.78x       39.22x   2837.55
+
+modelled operation count, double: 2.4244e+11 floating-point operations for this image
+modelled operation count, float: 2.5021e+11 floating-point operations for this image
+fastest CUDA case in double: scene in global memory, block size 32, kernel 1.4471 s
+fastest CUDA case in float: scene in global memory, block size 128, kernel 0.0749 s
+float over double, fastest against fastest: 19.33x
+GPU start-up (first CUDA call, not included above): median 0.161 s per run

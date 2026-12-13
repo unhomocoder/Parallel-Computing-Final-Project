@@ -1,0 +1,9 @@
+date: 2026-11-17T06:38:22+09:00
+kernel: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor
+logical_cpus (nproc): 32
+threads_per_core: 2
+compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+flags: see Makefile (-O3 -march=native -std=c++17, -fopenmp for the OpenMP builds)
+OMP_PROC_BIND=<unset>  OMP_PLACES=<unset>
+image: 1200 wide, 10 samples per pixel, max depth 20; repeats: 3

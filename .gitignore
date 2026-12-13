@@ -1,0 +1,10 @@
+# build output
+bin/
+*.o
+*.optixir
+# new experiment runs (the runs used in the report are in results_reported/)
+results/
+*.ppm
+# fetched, not shipped (see scripts/fetch_*.sh)
+allen_port/
+optix/third_party/

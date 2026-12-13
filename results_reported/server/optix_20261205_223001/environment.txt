@@ -1,0 +1,12 @@
+date: 2026-12-05T22:30:17+09:00   host: a00
+cpu: Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz
+gpu: NVIDIA TITAN RTX, 580.65.06, 24576 MiB
+nvcc: Build cuda_13.0.r13.0/compiler.36260728_0
+image: width 1200, 10 samples per pixel, max depth 20; worlds 1..50; repeats 3
+CUDA comparison case: float, scene in shared memory, block 512
+--- optix_check
+GPU: NVIDIA TITAN RTX, compute capability 7.5, SMs 72; CUDA driver API 13.0
+optixInit: OK (headers OPTIX_VERSION 90000, ABI 105)
+RT core version: 10  (optix_types.h: 0 = no RT cores, 10 = version 1.0)
+max primitives per acceleration structure: 536870912
+=> OptiX runs and this GPU has RT cores.

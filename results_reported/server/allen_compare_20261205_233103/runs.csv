@@ -1,0 +1,19 @@
+program,case,threads_per_block,repeat,kernel_seconds,render_init_seconds,world_seconds
+allen,block 8x8,64,1,2.30164,0.000191505,0.0220579
+allen,block 8x8,64,2,2.32359,0.000168117,0.0158437
+allen,block 8x8,64,3,2.30688,0.000167866,0.0158254
+allen,block 16x16,256,1,1.92918,0.000198912,0.0220532
+allen,block 16x16,256,2,1.87903,0.000166029,0.015839
+allen,block 16x16,256,3,1.90961,0.000171126,0.0158312
+allen,block 32x16,512,1,1.79351,0.000200315,0.0220664
+allen,block 32x16,512,2,1.79636,0.000168006,0.0158353
+allen,block 32x16,512,3,1.78197,0.000168508,0.0158312
+ours,float shared,512,1,0.15676,,
+ours,float shared,512,2,0.112181,,
+ours,float shared,512,3,0.111425,,
+ours,float shared,256,1,0.112844,,
+ours,float shared,256,2,0.113087,,
+ours,float shared,256,3,0.11416,,
+ours,float global,64,1,0.111988,,
+ours,float global,64,2,0.109596,,
+ours,float global,64,3,0.109286,,

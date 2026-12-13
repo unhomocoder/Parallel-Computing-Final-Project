@@ -1,0 +1,9 @@
+cuda double global block=1024: not run: CUDA error at cuda/rt_cuda.cu:147: too many resources requested for launch
+cuda double global block=2048: not run: block_size 2048 is not possible: a thread block holds at most 1024 threads
+cuda double constant block=1024: not run: CUDA error at cuda/rt_cuda.cu:147: too many resources requested for launch
+cuda double constant block=2048: not run: block_size 2048 is not possible: a thread block holds at most 1024 threads
+cuda double shared block=1024: not run: CUDA error at cuda/rt_cuda.cu:147: too many resources requested for launch
+cuda double shared block=2048: not run: block_size 2048 is not possible: a thread block holds at most 1024 threads
+cuda float global block=2048: not run: block_size 2048 is not possible: a thread block holds at most 1024 threads
+cuda float constant block=2048: not run: block_size 2048 is not possible: a thread block holds at most 1024 threads
+cuda float shared block=2048: not run: block_size 2048 is not possible: a thread block holds at most 1024 threads

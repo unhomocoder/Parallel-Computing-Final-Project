@@ -1,0 +1,6 @@
+openmp 1 thread vs openmp 32 threads (expect byte-identical):
+  byte-identical
+serial vs openmp 32 threads (expect same mean, noise-level difference):
+  identical=no mean_abs_diff=7.6310 rmse=12.8186 psnr_db=25.97 max_abs_diff=166 mean_a=139.2756 mean_b=139.3003
+openmp seed 0 vs openmp seed 1 (the noise floor: two correct renders, different random numbers):
+  identical=no mean_abs_diff=7.6527 rmse=12.8543 psnr_db=25.95 max_abs_diff=177 mean_a=139.2998 mean_b=139.3003

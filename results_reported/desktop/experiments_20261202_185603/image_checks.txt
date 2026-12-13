@@ -1,0 +1,22 @@
+Image checks
+[double]
+  kernel calculation on the CPU vs OpenMP (same seed; expect identical=yes):
+    identical=yes mean_abs_diff=0.0000 rmse=0.0000 psnr_db=inf max_abs_diff=0 mean_a=139.3003 mean_b=139.3003
+  cuda double global block=32 vs OpenMP (expect identical or almost identical):
+    identical=yes mean_abs_diff=0.0000 rmse=0.0000 psnr_db=inf max_abs_diff=0 mean_a=139.3003 mean_b=139.3003
+  cuda double global block=32 vs the same calculation on the CPU (expect identical or almost identical):
+    identical=yes mean_abs_diff=0.0000 rmse=0.0000 psnr_db=inf max_abs_diff=0 mean_a=139.3003 mean_b=139.3003
+  cuda double global block=32 vs serial (different random numbers; expect rmse near 12.8, same mean):
+    identical=no mean_abs_diff=7.6310 rmse=12.8186 psnr_db=25.97 max_abs_diff=166 mean_a=139.2756 mean_b=139.3003
+  the other double CUDA cases vs cuda double global block=32 (expect byte-identical):
+    byte-identical: 14, different: 0
+[float]
+  cuda float global block=32 vs OpenMP, which is double (the cost of single precision: compare rmse
+  with the noise floor of about 12.8 and look at the two means):
+    identical=no mean_abs_diff=0.6673 rmse=3.4606 psnr_db=37.35 max_abs_diff=127 mean_a=139.3003 mean_b=139.1163
+  cuda float global block=32 vs the same calculation on the CPU (expect identical or almost identical):
+    identical=no mean_abs_diff=0.0104 rmse=0.4298 psnr_db=55.47 max_abs_diff=87 mean_a=139.1160 mean_b=139.1163
+  cuda float global block=32 vs serial (different random numbers; expect rmse near 12.8, same mean):
+    identical=no mean_abs_diff=7.6787 rmse=12.8768 psnr_db=25.93 max_abs_diff=166 mean_a=139.2756 mean_b=139.1163
+  the other float CUDA cases vs cuda float global block=32 (expect byte-identical):
+    byte-identical: 17, different: 0

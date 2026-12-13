@@ -1,0 +1,17 @@
+Kernel time = median over repeats of the render kernel alone (our timer, launch + synchronize).
+Image 1200x800, 10 samples per pixel, max depth 50, Allen's camera for both programs.
+Scenes differ (Allen 488 spheres, ours 487), so compare the per-second rates, not the times alone.
+
+program case             thr/blk  kernel s   GFLOP/s  Gtests/s   Mseg/s   init s
+--------------------------------------------------------------------------------
+allen  block 8x8             64    0.9673     253.3     10.93     22.4   0.0004
+allen  block 16x16          256    0.9437     259.6     11.20     23.0   0.0004
+allen  block 32x16          512    0.9991     245.2     10.58     21.7   0.0003
+ours   float shared         512    0.0726    3799.6    164.07    336.9        -
+ours   float shared         256    0.0843    3274.9    141.41    290.4        -
+ours   float global          64    0.0895    3082.0    133.08    273.3        -
+
+allen: modelled FLOP 2.4498e+11; sphere tests 10,571,740,664; ray segments 21,663,403; segments per sample 2.2566; tests per segment 488.0
+ours: modelled FLOP 2.7595e+11; sphere tests 11,915,636,462; ray segments 24,467,426; segments per sample 2.5487; tests per segment 487.0
+
+'init s' (Allen only): render_init, the curand_init kernel, timed separately and not in 'kernel s'.

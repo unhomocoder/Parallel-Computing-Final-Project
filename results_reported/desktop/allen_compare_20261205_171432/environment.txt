@@ -1,0 +1,5 @@
+date: 2026-12-05T17:14:32+09:00
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor
+gpu: NVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB
+nvcc: Build cuda_13.3.r13.3/compiler.38244171_0
+image: 1200x800, 10 samples per pixel, max depth 50; camera: Allen's; repeats: 3

@@ -1,0 +1,6 @@
+[allen]
+counts sphere_tests=10571740664 disc_pos=35884167 second_root=18319325 candidates=18013007 hits=12073256 lambertian=9253821 metal=2028020 metal_absorbed=8923 dielectric=791415 dielectric_inside=413066 dielectric_refract_ok=755063 sky=9590147 depth_out=930 sphere_draws=21546058 disk_draws=12221498 samples=9600000
+flops_model=2.449834e+11 ray_color_turns_per_sample=2.2566
+[ours]
+counts sphere_tests=11915636462 disc_nonneg=40909381 second_root=22081924 hits=14912094 lambertian=12231122 metal=1636182 dielectric_reflect=147421 dielectric_refract=897369 sky=9555332 unit_vector_draws=26485515 disk_draws=12221417 samples=9600000
+flops_model=2.759535e+11 ray_color_turns_per_sample=2.5487

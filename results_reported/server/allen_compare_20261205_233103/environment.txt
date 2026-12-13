@@ -1,0 +1,5 @@
+date: 2026-12-05T23:31:10+09:00
+cpu: Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz
+gpu: NVIDIA TITAN RTX, 580.65.06, 24576 MiB
+nvcc: Build cuda_13.0.r13.0/compiler.36260728_0
+image: 1200x800, 10 samples per pixel, max depth 50; camera: Allen's; repeats: 3

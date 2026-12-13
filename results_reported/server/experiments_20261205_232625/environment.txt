@@ -1,0 +1,6 @@
+date: 2026-12-05T23:26:30+09:00
+cpu: Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz  logical_cpus: 16
+gpu: NVIDIA TITAN RTX, 580.65.06, 24576 MiB
+nvcc: Build cuda_13.0.r13.0/compiler.36260728_0
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+image: 1200 wide, 10 samples per pixel, max depth 20; repeats: 3; OpenMP threads: 16

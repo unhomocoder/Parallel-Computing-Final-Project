@@ -1,0 +1,24 @@
+Image checks
+[double]
+  kernel calculation on the CPU vs OpenMP (same seed; expect identical=yes):
+    identical=yes mean_abs_diff=0.0000 rmse=0.0000 psnr_db=inf max_abs_diff=0 mean_a=139.3003 mean_b=139.3003
+  cuda double global block=32 vs OpenMP (expect identical or almost identical):
+    identical=yes mean_abs_diff=0.0000 rmse=0.0000 psnr_db=inf max_abs_diff=0 mean_a=139.3003 mean_b=139.3003
+  cuda double global block=32 vs the same calculation on the CPU (expect identical or almost identical):
+    identical=yes mean_abs_diff=0.0000 rmse=0.0000 psnr_db=inf max_abs_diff=0 mean_a=139.3003 mean_b=139.3003
+  the other double CUDA cases vs cuda double global block=32 (expect byte-identical):
+    byte-identical: 14, different: 0
+[float]
+  cuda float global block=32 vs OpenMP, which is double (the cost of single precision: compare rmse
+  with the noise floor of about 12.8 and look at the two means):
+    identical=no mean_abs_diff=0.6672 rmse=3.4603 psnr_db=37.35 max_abs_diff=127 mean_a=139.3003 mean_b=139.1162
+  cuda float global block=32 vs the same calculation on the CPU (expect identical or almost identical):
+    identical=no mean_abs_diff=0.0205 rmse=0.6176 psnr_db=52.32 max_abs_diff=92 mean_a=139.1157 mean_b=139.1162
+  the other float CUDA cases vs cuda float global block=32 (expect byte-identical):
+    cuda float shared block=32: DIFFERENT  identical=no mean_abs_diff=0.0178 rmse=0.5759 psnr_db=52.92 max_abs_diff=92 mean_a=139.1162 mean_b=139.1164
+    cuda float shared block=64: DIFFERENT  identical=no mean_abs_diff=0.0178 rmse=0.5759 psnr_db=52.92 max_abs_diff=92 mean_a=139.1162 mean_b=139.1164
+    cuda float shared block=128: DIFFERENT  identical=no mean_abs_diff=0.0178 rmse=0.5759 psnr_db=52.92 max_abs_diff=92 mean_a=139.1162 mean_b=139.1164
+    cuda float shared block=256: DIFFERENT  identical=no mean_abs_diff=0.0178 rmse=0.5759 psnr_db=52.92 max_abs_diff=92 mean_a=139.1162 mean_b=139.1164
+    cuda float shared block=512: DIFFERENT  identical=no mean_abs_diff=0.0178 rmse=0.5759 psnr_db=52.92 max_abs_diff=92 mean_a=139.1162 mean_b=139.1164
+    cuda float shared block=1024: DIFFERENT  identical=no mean_abs_diff=0.0178 rmse=0.5759 psnr_db=52.92 max_abs_diff=92 mean_a=139.1162 mean_b=139.1164
+    byte-identical: 11, different: 6

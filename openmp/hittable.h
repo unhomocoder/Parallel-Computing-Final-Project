@@ -1,0 +1,51 @@
+#ifndef HITTABLE_H
+#define HITTABLE_H
+//==============================================================================================
+// Originally written in 2016 by Peter Shirley <ptrshrl@gmail.com>
+//
+// To the extent possible under law, the author(s) have dedicated all copyright and related and
+// neighboring rights to this software to the public domain worldwide. This software is
+// distributed without any warranty.
+//
+// You should have received a copy (see file COPYING.txt) of the CC0 Public Domain Dedication
+// along with this software. If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
+//==============================================================================================
+
+class material;
+
+
+class hit_record {
+  public:
+    point3 p;
+    vec3 normal;
+#ifdef RT_HITREC_SHARED_PTR
+    shared_ptr<material> mat;   // upstream: copying it changes a shared reference count
+#else
+    // [openmp] A plain pointer. Upstream stores a shared_ptr here, and every copy of a
+    // hit_record (one per closer hit found) increments and decrements the material's shared
+    // reference count with atomic instructions. All threads hitting the ground sphere would
+    // then write the same counter. The sphere still owns its material through its shared_ptr.
+    const material* mat;
+#endif
+    double t;
+    bool front_face;
+
+    void set_face_normal(const ray& r, const vec3& outward_normal) {
+        // Sets the hit record normal vector.
+        // NOTE: the parameter `outward_normal` is assumed to have unit length.
+
+        front_face = dot(r.direction(), outward_normal) < 0;
+        normal = front_face ? outward_normal : -outward_normal;
+    }
+};
+
+
+class hittable {
+  public:
+    virtual ~hittable() = default;
+
+    virtual bool hit(const ray& r, interval ray_t, hit_record& rec) const = 0;
+};
+
+
+#endif

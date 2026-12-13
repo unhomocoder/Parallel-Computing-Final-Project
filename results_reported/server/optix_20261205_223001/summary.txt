@@ -1,0 +1,20 @@
+50 worlds; per world the median of the repeats, then across worlds:
+
+                                                min        max       mean     median
+spheres in the world                            484        488      485.3        485
+OptiX (RT core): kernel seconds              0.0157     0.0211    0.01773    0.01726
+OptiX (RT core): M ray segments/s              1089       1411       1262       1291
+OptiX (RT core): sphere tests per segment      1.896      2.046      1.957      1.952
+CUDA: kernel seconds                         0.0748    0.09683    0.08586    0.08862
+CUDA: M ray segments/s                        230.8      299.1        261      250.2
+CUDA: sphere tests per segment                  484        488      485.3        485
+OptiX: first (cold) launch seconds          0.01574    0.02132     0.0178     0.0173
+OptiX: BVH build seconds                  0.0002409  0.0002895  0.0002627    0.00026
+speed-up, CUDA time / OptiX time              4.475      6.049      4.857      4.692
+
+images, OptiX vs CUDA (same world, same seed): 0 of 50 byte-identical; rmse max 3.1350, mean 3.0241
+
+world 1 (the original scene): OptiX 0.0188 s, CUDA 0.0864 s, speed-up 4.60x; sphere tests per segment OptiX 2.0, CUDA 487.0
+
+OptiX 'sphere tests' = calls of the intersection program (the SM's work after the RT core's box tests).
+OptiX kernel seconds = second (warm) launch; the CUDA program launches once.

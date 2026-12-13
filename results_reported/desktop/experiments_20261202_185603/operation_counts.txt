@@ -1,0 +1,6 @@
+[double]
+counts sphere_tests=10466429167 disc_nonneg=40658681 second_root=20422464 hits=13413598 lambertian=9702954 metal=2435705 dielectric_reflect=107242 dielectric_refract=1167697 sky=8078043 unit_vector_draws=23184811 disk_draws=10312318 samples=8100000
+flops_model=2.424378e+11 ray_color_turns_per_sample=2.6533
+[float]
+counts sphere_tests=10802239530 disc_nonneg=41655703 second_root=21356362 hits=14146594 lambertian=10446348 metal=2430244 dielectric_reflect=109255 dielectric_refract=1160747 sky=8034596 unit_vector_draws=24596815 disk_draws=10312017 samples=8100000
+flops_model=2.502100e+11 ray_color_turns_per_sample=2.7384

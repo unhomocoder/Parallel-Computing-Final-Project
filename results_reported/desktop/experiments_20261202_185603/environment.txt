@@ -1,0 +1,6 @@
+date: 2026-12-02T18:56:12+09:00
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor  logical_cpus: 32
+gpu: NVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB
+nvcc: Build cuda_13.3.r13.3/compiler.38244171_0
+g++: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+image: 1200 wide, 10 samples per pixel, max depth 20; repeats: 3; OpenMP threads: 32
